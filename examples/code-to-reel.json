@@ -1,0 +1,87 @@
+{
+  "renderer": "motion",
+  "title": "How code turns into video",
+  "caption": "One ball, a few lines of code and thirty drawings a second. The entire animation, including the captions, runs locally in Reel Workbench.",
+  "program": "bounce.js",
+  "voice": "af_heart",
+  "speed": 1.015,
+  "style": "paper",
+  "byline": "Reel Workbench",
+  "scenes": [
+    {
+      "art": "opening",
+      "text": "A reel made of code",
+      "narration": "This entire reel is made of code.",
+      "emphasis": ["code"],
+      "transition": "cut",
+      "effects": [{"sound": "click", "at": 0.08}, {"sound": "sweep", "at": "made"}, {"sound": "pop", "at": "code"}]
+    },
+    {
+      "art": "prompt",
+      "text": "Give the model a brief",
+      "narration": "I asked a model to make this little blue ball bounce.",
+      "breaks": [5],
+      "emphasis": ["model", "bounce"],
+      "effects": [{"sound": "click", "at": 0.28}, {"sound": "click", "at": 0.63}, {"sound": "click", "at": 0.78}, {"sound": "pop", "at": "ball"}]
+    },
+    {
+      "art": "parameters",
+      "text": "Position and height",
+      "narration": "It wrote a tiny program that controls where the ball goes.",
+      "breaks": [5],
+      "emphasis": ["program", "goes"],
+      "effects": [{"sound": "click", "at": "wrote"}, {"sound": "click", "at": "program"}, {"sound": "tap", "at": "ball"}]
+    },
+    {
+      "art": "experiment",
+      "text": "One change",
+      "narration": "Watch what happens when I change just one number.",
+      "emphasis": ["number"],
+      "breaks": [4],
+      "transition": "cut",
+      "effects": [{"sound": "click", "at": "change"}, {"sound": "click", "at": "number"}]
+    },
+    {
+      "art": "result",
+      "text": "Double the height",
+      "narration": "Same ball. Now it jumps twice as high.",
+      "breaks": [2],
+      "emphasis": ["twice", "high"],
+      "transition": "cut",
+      "effects": [{"sound": "tap", "at": 0.04}, {"sound": "sweep", "at": "jumps"}, {"sound": "pop", "at": "twice"}]
+    },
+    {
+      "art": "speech",
+      "text": "A voice with a clock",
+      "narration": "A voice running on my laptop tells each word when to light up.",
+      "breaks": [6],
+      "emphasis": ["laptop", "light"],
+      "effects": [{"sound": "tap", "at": "laptop"}, {"sound": "click", "at": "light"}]
+    },
+    {
+      "art": "contact-sheet",
+      "text": "Thirty frames per second",
+      "narration": "The computer draws thirty pictures every second.",
+      "emphasis": ["thirty", "second"],
+      "breaks": [5],
+      "effects": [{"sound": "paper", "at": "draws"}, {"sound": "paper", "at": "thirty"}, {"sound": "paper", "at": "pictures"}]
+    },
+    {
+      "art": "playback",
+      "text": "From frames to motion",
+      "narration": "Play them back, and those pictures become a video.",
+      "emphasis": ["video"],
+      "breaks": [4],
+      "effects": [{"sound": "sweep", "at": 0.08}, {"sound": "click", "at": "back"}, {"sound": "pop", "at": "video"}]
+    },
+    {
+      "art": "recolor",
+      "text": "Edit the source",
+      "narration": "Want an orange ball instead? Just change the code.",
+      "breaks": [5],
+      "emphasis": ["orange", "code"],
+      "transition": "cut",
+      "effects": [{"sound": "click", "at": "orange"}, {"sound": "tap", "at": "change"}, {"sound": "pop", "at": "code"}]
+    }
+  ]
+}

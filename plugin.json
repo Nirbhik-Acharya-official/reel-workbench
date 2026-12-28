@@ -1,0 +1,15 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "reel-workbench",
+  "displayName": "Reel Workbench",
+  "version": "0.2.0",
+  "license": "MIT",
+  "author": "Reel Workbench contributors",
+  "description": "Write, voice and animate editable vertical videos locally, then organize and publish them to Instagram.",
+  "logo": "assets/mark.png",
+  "suggestedPrompts": [
+    "Make a code-driven reel about how a sentence becomes a video.",
+    "Show me my last three reels and suggest a follow-up.",
+    "Plan five short videos for my business."
+  ]
+}

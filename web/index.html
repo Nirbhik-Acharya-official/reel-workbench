@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reel Workbench</title>
+  <link rel="icon" href="/mark.png">
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="#reels" class="brand"><img src="/mark.png" alt="">Reel Workbench</a>
+    <nav aria-label="Studio">
+      <a href="#reels">Reels</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#library">Library</a>
+      <a href="#insights">Insights</a>
+    </nav>
+    <button class="primary" data-action="new">＋ New reel</button>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="row"><h2 id="dialog-title"></h2><button class="close" aria-label="Close" data-action="close">×</button></div>
+    <div id="dialog-content"></div>
+    <p role="alert" id="problem" hidden></p>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

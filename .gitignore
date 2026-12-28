@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+reels/
+.reel-workbench/
+.DS_Store
+.env
+.env.*
+.ruff_cache/
+.pytest_cache/
+*.sqlite3*
+skills-to-import/
+finished/
+checks/
+

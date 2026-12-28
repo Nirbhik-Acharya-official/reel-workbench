@@ -1,0 +1,10 @@
+{
+  "name": "Field Notes",
+  "audience": "Curious creators who want to understand everyday technology",
+  "tone": "Conversational and precise. Demonstrate one idea at a time.",
+  "style": "paper",
+  "voice": "af_heart",
+  "speed": 1.015,
+  "colors": {"accent": "#245CE7"},
+  "byline": "Field Notes"
+}

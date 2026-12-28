@@ -1,0 +1,72 @@
+{
+  "renderer": "motion",
+  "title": "Why two free stamps work",
+  "caption": "At one car wash, customers with a head start redeemed more loyalty cards. Both versions required eight paid visits. The researchers called this the endowed progress effect. Source: Joseph C. Nunes and Xavier Drèze, Journal of Consumer Research (2006), Study 1. https://doi.org/10.1086/500480",
+  "program": "head-start.js",
+  "voice": "am_michael",
+  "speed": 1.04,
+  "style": "studio",
+  "colors": {"accent": "#D24A17", "paper": "#FAF8F1", "ink": "#191C1D", "tint": "#FFE0C9"},
+  "byline": "Reel Workbench",
+  "scenes": [
+    {
+      "art": "wash",
+      "text": "A surprising head start",
+      "narration": "Why would a car wash give you two free stamps?",
+      "emphasis": ["two", "stamps"],
+      "breaks": [5],
+      "effects": [{"sound": "sweep", "at": 0.08}, {"sound": "tap", "at": "two"}, {"sound": "tap", "at": "stamps"}]
+    },
+    {
+      "art": "two-cards",
+      "text": "Two ways to earn a wash",
+      "narration": "In one experiment, some customers got a card with eight empty spaces.",
+      "breaks": [5, 9],
+      "emphasis": ["experiment", "eight"],
+      "effects": [{"sound": "paper", "at": "card"}]
+    },
+    {
+      "art": "stamps",
+      "text": "Ten spaces, two filled",
+      "narration": "Others got ten spaces, with two already stamped.",
+      "breaks": [4],
+      "emphasis": ["ten", "stamped"],
+      "transition": "cut",
+      "effects": [{"sound": "paper", "at": 0.15}, {"sound": "tap", "at": "two"}, {"sound": "tap", "at": "stamped"}]
+    },
+    {
+      "art": "race",
+      "text": "Same eight visits",
+      "narration": "Either way, eight paid washes earned you a free one.",
+      "emphasis": ["eight", "free"],
+      "breaks": [5],
+      "effects": [{"sound": "click", "at": "paid"}, {"sound": "pop", "at": "free"}]
+    },
+    {
+      "art": "rewards",
+      "text": "Redemptions after nine months",
+      "narration": "After nine months, nineteen percent of the first group claimed their reward.",
+      "emphasis": ["nineteen", "percent"],
+      "breaks": [3, 8],
+      "transition": "cut",
+      "effects": [{"sound": "sweep", "at": "nineteen"}, {"sound": "click", "at": "reward"}]
+    },
+    {
+      "art": "compare-rewards",
+      "text": "A fifteen-point gap",
+      "narration": "With the head start, that rose to thirty four percent.",
+      "emphasis": ["thirty", "four", "percent"],
+      "breaks": [4, 7],
+      "transition": "cut",
+      "effects": [{"sound": "sweep", "at": "rose"}, {"sound": "pop", "at": "percent"}]
+    },
+    {
+      "art": "progress",
+      "text": "The endowed progress effect",
+      "narration": "A head start made the same goal feel closer.",
+      "breaks": [4],
+      "emphasis": ["closer"],
+      "effects": [{"sound": "paper", "at": "start"}, {"sound": "pop", "at": "closer"}]
+    }
+  ]
+}

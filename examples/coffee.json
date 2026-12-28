@@ -1,0 +1,26 @@
+{
+  "title": "A calmer coffee break",
+  "caption": "Three small changes for a coffee break that feels like one.",
+  "scenes": [
+    {
+      "seconds": 3,
+      "text": "Take a real coffee break.",
+      "narration": "Take a real coffee break."
+    },
+    {
+      "seconds": 4,
+      "text": "Leave your phone at your desk.",
+      "narration": "Leave your phone at your desk."
+    },
+    {
+      "seconds": 4,
+      "text": "Pick a spot by the window.",
+      "narration": "Pick a spot by the window."
+    },
+    {
+      "seconds": 4,
+      "text": "Stay for three slow sips.",
+      "narration": "Stay for three slow sips."
+    }
+  ]
+}
