@@ -305,6 +305,25 @@ def write_text_assets(output, plan, scenes):
         (output / name).write_text(data + "\n", encoding="utf-8")
 
 
+def write_storyboards(output, rows):
+    """Three readable inspection frames per scene, with six scenes per page."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    width, height, gap = 270, 480, 16
+    font = ImageFont.truetype(str(ASSETS / "fonts" / "DM-Sans.ttf"), 17)
+    for start in range(0, len(rows), 6):
+        page = rows[start:start + 6]
+        sheet = Image.new("RGB", (3 * width + 4 * gap, gap + len(page) * (height + 2 * gap + 22)), "#171b24")
+        draw = ImageDraw.Draw(sheet)
+        for row, frames in enumerate(page):
+            for col, (frame, thumbnail) in enumerate(frames):
+                x = gap + col * (width + gap)
+                y = gap + row * (height + 2 * gap + 22)
+                draw.text((x, y), f"Scene {start + row + 1:02d}  /  {frame / FPS:.2f}s", font=font, fill="#ffffff")
+                sheet.paste(thumbnail, (x, y + 25))
+        sheet.save(output / f"storyboard-{start // 6 + 1:02d}.jpg", quality=90)
+
+
 def render_motion(args, plan, base, parsed):
     from reel import ffmpeg_path, run_media
 
@@ -331,6 +350,7 @@ def render_motion(args, plan, base, parsed):
             }
             segments = output / "scenes" if args.keep_scenes else work / "scenes"
             segments.mkdir()
+            review = []
             with canvas_renderer(config, program) as draw:
                 for index, scene in enumerate(scenes):
                     print(f"Rendering {index + 1}/{len(scenes)} · {scene['art']} · {scene['frames']} frames",
@@ -339,6 +359,9 @@ def render_motion(args, plan, base, parsed):
                     photo = photo_bytes(base / source["image"]) if "image" in source else None
                     clip = clip_frames(encoder, base / source["clip"], scene["frames"], work) if "clip" in source else None
                     poster = min(scene["frames"] - 1, round(scene["frames"] * 0.69))
+                    last = scene["frames"] - 1
+                    samples = [round(last * fraction) for fraction in (.13, .50, .85)] if args.preview else []
+                    captured = {}
                     if index == 0:
                         cover_photo = encode((clip / f"{poster + 1:06}.jpg").read_bytes()) if clip else photo
                         (output / "cover.png").write_bytes(draw(0, poster, cover=True, png=True, media=cover_photo, change=True))
@@ -349,10 +372,18 @@ def render_motion(args, plan, base, parsed):
                                 photo = encode((clip / f"{frame + 1:06}.jpg").read_bytes())
                             data = draw(index, frame, media=photo, change=frame == 0 or clip is not None)
                             pipe.write(data)
+                            if frame in samples:
+                                from PIL import Image
+                                with Image.open(io.BytesIO(data)) as still:
+                                    captured[frame] = still.resize((270, 480), Image.Resampling.LANCZOS)
                             if args.keep_scenes and frame == poster:
                                 (segments / f"frame-{index}.jpg").write_bytes(data)
                     if clip:
                         shutil.rmtree(clip)
+                    if samples:
+                        review.append([(frame, captured[frame]) for frame in samples])
+            if review:
+                write_storyboards(output, review)
             manifest = segments / "concat.txt"
             manifest.write_text("".join(f"file 'scene-{i}.mp4'\n" for i in range(len(scenes))), encoding="ascii")
             command = [encoder, "-v", "error", "-f", "concat", "-safe", "1", "-i", str(manifest)]

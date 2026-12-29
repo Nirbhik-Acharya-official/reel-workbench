@@ -1,0 +1,15 @@
+{
+  "title": "The cold metal ice test",
+  "caption": "Set an ice cube on a room-temperature metal pan and another on wood. The metal can transfer heat to the ice faster. Keep both surfaces at the same temperature and use matching ice cubes.",
+  "renderer": "motion",
+  "style": "paper",
+  "colors": {"paper": "#F7F5EF", "ink": "#202722", "accent": "#156A56", "tint": "#D6EBE2", "warm": "#C5552E"},
+  "voice": "af_heart",
+  "program": "ice-test.js",
+  "scenes": [
+    {"art": "ice-pair", "text": "Two cubes. One surprise.", "narration": "Which ice cube melts first? The one on metal, or the one on wood?", "emphasis": ["metal", "wood"], "breaks": [5, 10], "effects": [{"sound": "tap", "at": "first"}]},
+    {"art": "ice-result", "text": "Metal wins", "narration": "Both start at room temperature. The cube on metal still melts faster.", "emphasis": ["faster"], "breaks": [5], "transition": "cut", "effects": [{"sound": "pop", "at": "faster"}]},
+    {"art": "heat-path", "text": "Watch the heat move", "narration": "Metal moves heat into the ice faster than wood can.", "emphasis": ["heat"], "effects": [{"sound": "sweep", "at": "heat"}]},
+    {"art": "ice-payoff", "text": "Same temperature", "narration": "That's also why the metal feels colder. It moves heat out of your hand faster.", "emphasis": ["colder", "heat"], "breaks": [8], "transition": "cut"}
+  ]
+}

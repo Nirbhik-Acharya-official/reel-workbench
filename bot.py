@@ -17,15 +17,16 @@ def package(destination, instagram=False):
     (refs / "motion").mkdir()
     (folder / "assets").mkdir()
     shutil.copy2(ROOT / "assets/mark.png", folder / "assets/icon.png")
-    shutil.copy2(ROOT / "MOTION.md", refs)
-    for name in ("code-to-reel.json", "bounce.js", "head-start.json", "head-start.js"):
+    for name in ("MOTION.md", "VISUALS.md"):
+        shutil.copy2(ROOT / name, refs)
+    for name in ("code-to-reel.json", "bounce.js", "head-start.json", "head-start.js", "ice-test.json", "ice-test.js"):
         shutil.copy2(ROOT / "examples" / name, refs / "examples")
     for name in ("art.js", "runtime.js"):
         shutil.copy2(ROOT / "motion" / name, refs / "motion")
     if instagram:
         source = ROOT / "skills/ig-reel"
         workflow = (folder / "SKILL.md").read_text(encoding="utf-8")
-        for path in ("MOTION.md", "examples/head-start.json"):
+        for path in ("MOTION.md", "VISUALS.md", "examples/head-start.json", "examples/ice-test.json"):
             workflow = workflow.replace(f"(references/{path})", f"({path})")
         (refs / "render-workflow.md").write_text(workflow, encoding="utf-8")
         for item in source.iterdir():

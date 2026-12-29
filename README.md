@@ -42,6 +42,8 @@ reel-workbench render my-reel.json --output final
 
 Exports include an MP4, cover, caption, script, subtitle timings and editable source. To register a draft in Studio, use `studio draft NAME my-reel.json`, then `studio approve NAME` and `studio build NAME`. Use `studio variants NAME --hook "First opening" --hook "Second opening"` to draft alternate hooks.
 
+Review the [visual direction guide](VISUALS.md) before producing a new style with GPT-6 Luna or another model. Preview renders save storyboard JPGs with three poses per scene for inspection. Try the [ice test](examples/ice-test.json) for an example of a shared subject and word-synced motion.
+
 ## OpenBot
 
 Install Workbench on the host running your OpenBot agent. Run `reel-workbench openbot /path/to/agent/workspace/skills-to-import` or extract the [skill bundle](downloads/reel-workbench-openbot.zip) into the workspace. Ask the agent to register the extracted `reel-workbench` folder with `create_skill` or revise an existing one with `revise_skill`. Other agents can add it in **Settings → Skills → Local skills**. The agent needs local file and command access. [OpenBot documentation](https://github.com/openbot-hub/openbot/blob/main/docs/architecture/skills-and-plugins.md)

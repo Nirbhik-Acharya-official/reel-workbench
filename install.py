@@ -15,7 +15,7 @@ from pathlib import Path
 SOURCE = Path(__file__).resolve().parent
 SKILL = Path("skills/reel-workbench/SKILL.md")
 MODULES = ("reel.py", "studio.py", "instagram.py", "dashboard.py", "animation.py", "voices.py", "server.py", "bot.py")
-DOCS = ("README.md", "LICENSE", "requirements.txt", "MOTION.md")
+DOCS = ("README.md", "LICENSE", "requirements.txt", "MOTION.md", "VISUALS.md")
 MARK = "Reel Workbench managed launcher"
 RUNTIME = "3.12"
 
