@@ -74,6 +74,31 @@ Batch skips complete exports when restarted, verifies video and audio before sav
 
 20 reels/day gives 72 minutes per reel. 300/day gives 4 minutes 48 seconds per reel. Benchmark your actual plans on the HP. The benchmark measures rendering and verification. Scriptwriting, review, upload and publishing take additional time.
 
+### Linux fallback without a systemd user session
+
+The OpenBot runner and server command accept an existing cgroup v2 cap. If the process is outside a capped cgroup, the server probes whether systemd can create a capped user scope. Rendering requires one of these paths. Plain status, plan validation and voice listing from the OpenBot runner work without a scope.
+
+If OpenBot is already managed by a **system** systemd unit, add the following to that unit's drop-in with `sudo systemctl edit YOUR_OPENBOT.service` and restart it. Use your actual unit name. This budget is shared by OpenBot, the renderer and other descendants of the service.
+
+```ini
+[Service]
+CPUQuota=100%
+MemoryMax=2G
+MemorySwapMax=0
+```
+
+For a cgroup v2 container hosting OpenBot and Workbench, the equivalent Docker flags are `--cpus=1 --memory=2g --memory-swap=2g`. Keep the bot and renderer in the same capped service or container. Workbench checks the effective controls, including limits inherited from parent cgroups, before it renders.
+
+On a machine with systemd but no user session, you can also benchmark the renderer in a transient **system** service. Run it as your normal account and preserve your project directory.
+
+```sh
+sudo systemd-run --wait --pipe --collect --uid="$(id -un)" --working-directory="$PWD" \
+  -p CPUQuota=100% -p MemoryMax=2G -p MemorySwapMax=0 \
+  "$HOME/.local/bin/reel-workbench" server benchmark --runs 3
+```
+
+After updating Workbench, package the new OpenBot skill into a fresh staging directory and use `revise_skill` to update the registration. Pass `--ig-reel` to `reel-workbench openbot` if you use the combined skill.
+
 ## Instagram
 
 Local exports require no Meta credentials. Automatic posts, trials, insights and private comment replies require eligible Instagram professional accounts, access tokens and permissions. Publishing requires video URLs Meta can fetch or the AWS CLI and your S3 bucket.

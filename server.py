@@ -54,12 +54,43 @@ def windows_job():
     return job
 
 
-def linux_limits(group):
-    quota, period = (group / "cpu.max").read_text().split()
-    memory = (group / "memory.max").read_text().strip()
-    if (quota == "max" or int(quota) > int(period) or memory == "max"
-            or int(memory) > MEMORY or (group / "memory.swap.max").read_text().strip() != "0"):
-        raise ValueError("The required cgroup v2 CPU, memory and swap controls are unavailable.")
+def linux_limits(group, root):
+    """A limit can be set on the current cgroup or inherited from an ancestor."""
+    cpu = memory = swap = False
+    while group.is_relative_to(root):
+        for name in ("cpu.max", "memory.max", "memory.swap.max"):
+            try:
+                value = (group / name).read_text().strip()
+            except FileNotFoundError:
+                continue
+            if name == "cpu.max":
+                quota, period = value.split()
+                cpu |= quota != "max" and 0 < int(quota) <= int(period)
+            elif name == "memory.max":
+                memory |= value != "max" and 0 < int(value) <= MEMORY
+            else:
+                swap |= value == "0"
+        if group == root:
+            break
+        group = group.parent
+    if not (cpu and memory and swap):
+        raise ValueError("The cgroup hierarchy must cap CPU at one logical CPU, RAM at 2 GiB, and swap at zero.")
+
+
+def linux_scope():
+    systemd_run = shutil.which("systemd-run")
+    if not systemd_run:
+        return None
+    scope = [systemd_run, "--user", "--scope", "--quiet", "-p", "CPUQuota=100%",
+             "-p", "MemoryMax=2G", "-p", "MemorySwapMax=0"]
+    try:
+        test = subprocess.run(
+            [*scope, sys.executable, "-c", "from server import verify_scope; verify_scope()"],
+            cwd=ENTRY.parent, capture_output=True, timeout=8,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return scope if test.returncode == 0 else None
 
 
 @contextmanager
@@ -95,11 +126,18 @@ def enter(argv):
         parser.error("Choose benchmark, batch, render, status, studio, voice or validate.")
     eco(1080 if args.full_hd else 720)
     if sys.platform == "linux":
-        if not shutil.which("systemd-run"):
-            raise ValueError("Server mode needs a systemd user session with cgroup v2.")
-        cmd = ["systemd-run", "--user", "--scope", "--quiet", "-p", "CPUQuota=100%",
-               "-p", "MemoryMax=2G", "-p", "MemorySwapMax=0", sys.executable, str(ENTRY), "_limited"]
-        os.execvp(cmd[0], [*cmd, *args.command])
+        # Prefer an existing cap. A new scope could move the job out of a tighter parent.
+        try:
+            verify_scope()
+        except (OSError, ValueError):
+            scope = linux_scope()
+            if not scope:
+                raise ValueError(
+                    "No capped systemd user scope or inherited cgroup is available. "
+                    "Run OpenBot in a capped system service or cgroup v2 container "
+                    "(one logical CPU, 2 GiB RAM, zero swap). See the Linux fallback in README.md."
+                ) from None
+            os.execv(scope[0], [*scope, sys.executable, str(ENTRY), "_limited", *args.command])
     elif os.name == "nt":
         windows_job()
     else:
@@ -110,8 +148,13 @@ def enter(argv):
 def verify_scope():
     if sys.platform != "linux":
         raise ValueError("The systemd scope requires Linux.")
-    path = next(row[3:] for row in Path("/proc/self/cgroup").read_text().splitlines() if row.startswith("0::"))
-    linux_limits(Path("/sys/fs/cgroup") / path.lstrip("/"))
+    path = next((row[3:] for row in Path("/proc/self/cgroup").read_text().splitlines()
+                 if row.startswith("0::")), None)
+    if path is None:
+        raise ValueError("This host needs a unified cgroup v2 hierarchy.")
+    root = Path("/sys/fs/cgroup").resolve()
+    group = (root / path.lstrip("/")).resolve()
+    linux_limits(group, root)
 
 
 def directory_bytes(path):

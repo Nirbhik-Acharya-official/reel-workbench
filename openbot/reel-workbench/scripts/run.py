@@ -19,9 +19,13 @@ def main():
     command = sys.argv[1:]
     if not command or command[0] not in {"status", "voice", "render", "validate", "batch", "benchmark"}:
         sys.exit("Use status, voice, validate, render, batch or benchmark.")
-    if os.name == "nt" or sys.platform == "linux":
+    read_only = command[0] == "validate" or command == ["voice", "list"] or command == ["status"]
+    if (os.name == "nt" or sys.platform == "linux") and not read_only:
         command.insert(0, "server")
-    sys.exit(subprocess.call([runtime["python"], runtime["entry"], *command]))
+    env = os.environ.copy()
+    if read_only:
+        env.pop("REEL_SERVER", None)
+    sys.exit(subprocess.call([runtime["python"], runtime["entry"], *command], env=env))
 
 
 if __name__ == "__main__":
