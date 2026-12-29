@@ -23,6 +23,8 @@ irm https://raw.githubusercontent.com/Nirbhik-Acharya-official/reel-workbench/ma
 
 The installer provisions Python, Chromium, FFmpeg and Kokoro, verifies a local render, and prints the launcher path. Use that path if the command is missing from your shell. If Playwright reports missing Linux system libraries, install the packages it lists and retry. In a fresh local Antigravity conversation, type `/reel-workbench`. Use a model that can write local files and invoke the launcher.
 
+Use `/ig-reel` to rank hooks, draft and time a script, and render the MP4 on request. The installer includes the companion Instagram writing and audit skills. [Upstream credit and license](skills/ig-reel/SOURCE.md)
+
 ```sh
 reel-workbench studio demo
 reel-workbench studio dashboard --open
@@ -45,6 +47,8 @@ Exports include an MP4, cover, caption, script, subtitle timings and editable so
 Install Workbench on the host running your OpenBot agent. Run `reel-workbench openbot /path/to/agent/workspace/skills-to-import` or extract the [skill bundle](downloads/reel-workbench-openbot.zip) into the workspace. Ask the agent to register the extracted `reel-workbench` folder with `create_skill` or revise an existing one with `revise_skill`. Other agents can add it in **Settings → Skills → Local skills**. The agent needs local file and command access. [OpenBot documentation](https://github.com/openbot-hub/openbot/blob/main/docs/architecture/skills-and-plugins.md)
 
 Example request: “Make a 25-second animated explainer from this script. Use Michael and return the MP4, cover and editable source.”
+
+For one OpenBot skill that combines Instagram scripting with video rendering, run `reel-workbench openbot skills-to-import --ig-reel` inside the agent workspace. Ask the agent to register `skills-to-import/ig-reel` using `create_skill`. The existing `reel-workbench` skill can stay installed.
 
 ## Voices
 

@@ -78,7 +78,7 @@ def install(prefix, skills, bin_dir, server=False):
         bundle = Path(staging)
         for name in MODULES + DOCS:
             shutil.copy2(SOURCE / name, bundle)
-        for directory in ("motion", "examples", "web", "assets", "openbot"):
+        for directory in ("motion", "examples", "web", "assets", "openbot", "skills"):
             shutil.copytree(SOURCE / directory, bundle / directory, ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"))
         fingerprint = hashlib.sha256()
         for item in sorted(bundle.rglob("*")):
@@ -115,9 +115,21 @@ def install(prefix, skills, bin_dir, server=False):
     )
     destination = skills / "reel-workbench" / "SKILL.md"
     atomic_text(destination, skill)
-    print(f"\nInstalled {destination}")
+    for folder in sorted((runtime / "skills").glob("ig-*")):
+        for source in folder.iterdir():
+            if not source.is_file():
+                continue
+            body = source.read_text(encoding="utf-8")
+            if source.name == "SKILL.md":
+                body = body.replace("<!-- runtime -->", (
+                    f"Run Reel Workbench with `{command}`. "
+                    f"The motion guide and examples are in `{runtime}`. "
+                    "Use the interpreter from the runtime manifest if python3 is missing."
+                ))
+            atomic_text(skills / folder.name / source.name, body)
+    print(f"\nInstalled Reel Workbench and Instagram skills in {destination.parent.parent}")
     print(f"Try {command} status")
-    print("Open a fresh local Antigravity conversation and type /reel-workbench")
+    print("Open a fresh local Antigravity conversation and type /ig-reel or /reel-workbench")
 
 
 def main():
